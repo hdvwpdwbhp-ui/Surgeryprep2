@@ -3,178 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SurgeryPrep - Ihre persönliche OP-Vorbereitung">
-    <meta name="theme-color" content="#208EA3">
-    <title>SurgeryPrep - OP-Vorbereitung</title>
+    <title>SurgeryPrep - Ihre OP-Vorbereitung</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
-        :root {
-            --color-primary: #208EA3;
-            --color-primary-dark: #1A7489;
-            --color-success: #22c55e;
-            --color-warning: #f59e0b;
-            --color-danger: #ef4444;
-            --color-bg: #ffffff;
-            --color-surface: #f8fafc;
-            --color-border: #e2e8f0;
-            --color-text: #1e293b;
-            --color-text-secondary: #64748b;
-            --shadow: 0 1px 3px rgba(0,0,0,0.1);
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        [data-theme="dark"] {
-            --color-bg: #0f172a;
-            --color-surface: #1e293b;
-            --color-border: #334155;
-            --color-text: #f1f5f9;
-            --color-text-secondary: #94a3b8;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #a855f7;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--color-bg);
-            color: var(--color-text);
-            padding-bottom: 80px;
-            line-height: 1.6;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1f3a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 600px;
+        .app-container {
+            max-width: 480px;
             margin: 0 auto;
-            padding: 16px;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
         }
 
-        /* Header */
-        .app-header {
-            background: var(--color-primary);
-            color: white;
-            padding: 16px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: var(--shadow-md);
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
         }
 
-        .app-header h1 {
-            font-size: 20px;
-            font-weight: 600;
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
         }
 
-        .app-header .subtitle {
-            font-size: 14px;
+        .header p {
+            font-size: 0.875rem;
             opacity: 0.9;
-            margin-top: 2px;
         }
 
-        /* Cards */
+        .content {
+            padding: 1rem;
+        }
+
         .card {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow);
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(99, 102, 241, 0.2);
         }
 
         .card h2 {
-            font-size: 18px;
-            margin-bottom: 12px;
-            color: var(--color-text);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .card h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-            color: var(--color-text);
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
+        .countdown {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--primary) 100%);
+            padding: 2rem 1.5rem;
+            border-radius: 1rem;
             text-align: center;
-            transition: all 0.2s;
-            width: 100%;
-            margin-bottom: 12px;
+            margin-bottom: 1.5rem;
         }
 
-        .btn-primary {
-            background: var(--color-primary);
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
         }
 
-        .btn-primary:hover {
-            background: var(--color-primary-dark);
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
         }
 
         .btn-secondary {
-            background: var(--color-surface);
-            color: var(--color-text);
-            border: 1px solid var(--color-border);
-        }
-
-        .btn-danger {
-            background: var(--color-danger);
-            color: white;
+            background: linear-gradient(135deg, var(--secondary) 0%, #db2777 100%);
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
         }
 
         .btn-success {
-            background: var(--color-success);
-            color: white;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
         }
 
-        .btn-sm {
-            padding: 8px 16px;
-            font-size: 14px;
-            width: auto;
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
         }
 
-        /* Form Elements */
-        .form-group {
-            margin-bottom: 20px;
+        .input-group {
+            margin-bottom: 1.25rem;
         }
 
-        .form-label {
+        .input-group label {
             display: block;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: var(--color-text);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-light);
         }
 
-        .form-input,
-        .form-select {
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            font-size: 16px;
-            background: var(--color-bg);
-            color: var(--color-text);
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            background: rgba(30, 41, 59, 0.8);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: border-color 0.3s;
         }
 
-        .form-input:focus,
-        .form-select:focus {
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
             outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px rgba(32, 142, 163, 0.1);
+            border-color: var(--primary);
         }
 
         .checkbox-group {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 0.5rem;
         }
 
         .checkbox-group input[type="checkbox"] {
@@ -187,1610 +184,1395 @@
         .checkbox-group label {
             flex: 1;
             cursor: pointer;
-            font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* Countdown */
-        .countdown {
-            text-align: center;
-            padding: 32px 16px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-            color: white;
-            border-radius: 12px;
-            margin-bottom: 24px;
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(99, 102, 241, 0.3);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
         }
 
-        .countdown-number {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 8px;
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            flex: 1;
+            border: none;
+            background: none;
+            font-size: 0.75rem;
         }
 
-        .countdown-label {
-            font-size: 16px;
-            opacity: 0.9;
+        .nav-item.active {
+            color: var(--primary);
         }
 
-        /* Timeline */
-        .timeline-item {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 12px;
+        .nav-item span {
+            font-size: 1.5rem;
+        }
+
+        .timeline-container {
             position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 1.25rem;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(4px);
+            border-color: var(--primary);
         }
 
         .timeline-item.completed {
             opacity: 0.7;
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
         }
 
-        .timeline-item.completed .timeline-header {
-            text-decoration: line-through;
-        }
-
-        .timeline-header {
+        .timeline-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 8px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.5);
+            z-index: 1;
         }
 
-        .timeline-checkbox {
-            width: 24px;
-            height: 24px;
-            cursor: pointer;
-            margin-top: 2px;
-        }
-
-        .timeline-content {
-            flex: 1;
+        .timeline-item.completed .timeline-dot {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
         }
 
         .timeline-phase {
-            display: inline-block;
-            padding: 4px 8px;
-            background: var(--color-primary);
-            color: white;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 4px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-item.completed .timeline-phase {
+            color: var(--success);
         }
 
         .timeline-title {
+            font-size: 1.125rem;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 0.5rem;
         }
 
         .timeline-description {
-            font-size: 14px;
-            color: var(--color-text-secondary);
-            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
         }
 
-        .timeline-note {
-            font-size: 14px;
-            font-style: italic;
-            color: var(--color-text-secondary);
-            background: var(--color-bg);
-            padding: 8px;
-            border-radius: 4px;
-            margin-top: 8px;
-        }
-
-        .add-note-btn {
-            font-size: 14px;
-            color: var(--color-primary);
-            cursor: pointer;
-            border: none;
-            background: none;
-            padding: 4px 0;
-        }
-
-        /* Progress Bar */
-        .progress-container {
-            margin-bottom: 24px;
-        }
-
-        .progress-label {
+        .task-actions {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 500;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .task-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .task-checkbox:hover {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        .task-checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
         }
 
         .progress-bar {
             height: 8px;
-            background: var(--color-border);
-            border-radius: 4px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 1rem;
             overflow: hidden;
+            margin: 1rem 0;
         }
 
         .progress-fill {
             height: 100%;
-            background: var(--color-success);
-            transition: width 0.3s;
+            background: linear-gradient(90deg, var(--success) 0%, var(--accent-cyan) 100%);
+            transition: width 0.5s ease;
+            border-radius: 1rem;
         }
 
-        /* Filter Tabs */
-        .filter-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            overflow-x: auto;
+        .progress-text {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
         }
 
-        .filter-tab {
-            padding: 8px 16px;
-            border: 1px solid var(--color-border);
-            background: var(--color-surface);
-            color: var(--color-text);
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 14px;
-            white-space: nowrap;
+        .warning-item {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
         }
 
-        .filter-tab.active {
-            background: var(--color-primary);
+        .warning-item strong {
+            color: var(--danger);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .emergency-button {
+            background: var(--danger);
             color: white;
-            border-color: var(--color-primary);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+            text-decoration: none;
+            display: block;
         }
 
-        /* Info Tabs */
-        .info-tabs {
+        .tabs {
             display: flex;
-            gap: 4px;
-            margin-bottom: 16px;
-            border-bottom: 2px solid var(--color-border);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.2);
         }
 
-        .info-tab {
-            padding: 12px 16px;
+        .tab {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
             border: none;
             background: none;
-            color: var(--color-text-secondary);
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s;
             border-bottom: 2px solid transparent;
             margin-bottom: -2px;
         }
 
-        .info-tab.active {
-            color: var(--color-primary);
-            border-bottom-color: var(--color-primary);
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
         }
 
-        .tab-content {
-            display: none;
+        .info-section {
+            margin-bottom: 1.5rem;
         }
 
-        .tab-content.active {
-            display: block;
+        .info-section h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
         }
 
-        /* Warning Signs */
-        .warning-item {
-            display: flex;
-            gap: 12px;
-            padding: 12px;
-            background: var(--color-surface);
-            border-left: 4px solid var(--color-danger);
-            border-radius: 4px;
-            margin-bottom: 12px;
+        .info-section ul {
+            list-style: none;
+            padding: 0;
         }
 
-        .warning-icon {
-            font-size: 24px;
+        .info-section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
         }
 
-        .emergency-banner {
-            background: var(--color-danger);
-            color: white;
-            padding: 16px;
-            border-radius: 8px;
-            text-align: center;
-            margin-bottom: 24px;
-            font-weight: 600;
-        }
-
-        /* Quick Actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .quick-action {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .quick-action:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .quick-action-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .quick-action-label {
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        /* Bottom Navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
+        .info-section li:before {
+            content: "→";
+            position: absolute;
             left: 0;
-            right: 0;
-            background: var(--color-surface);
-            border-top: 1px solid var(--color-border);
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 0;
-            z-index: 100;
+            color: var(--primary);
+            font-weight: 700;
         }
 
-        .nav-item {
-            flex: 1;
-            text-align: center;
-            padding: 8px;
-            cursor: pointer;
-            color: var(--color-text-secondary);
-            transition: color 0.2s;
-        }
-
-        .nav-item.active {
-            color: var(--color-primary);
-        }
-
-        .nav-icon {
-            font-size: 24px;
-            margin-bottom: 4px;
-        }
-
-        .nav-label {
-            font-size: 12px;
-        }
-
-        /* Utilities */
-        .hidden {
-            display: none !important;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .text-sm {
-            font-size: 14px;
-        }
-
-        .text-muted {
-            color: var(--color-text-secondary);
-        }
-
-        .mb-sm {
-            margin-bottom: 8px;
-        }
-
-        .mb-md {
-            margin-bottom: 16px;
-        }
-
-        .mb-lg {
-            margin-bottom: 24px;
-        }
-
-        ul {
-            margin-left: 20px;
-            margin-bottom: 12px;
-        }
-
-        ul li {
-            margin-bottom: 8px;
-        }
-
-        .alert {
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-        }
-
-        .alert-info {
-            background: rgba(32, 142, 163, 0.1);
-            border: 1px solid var(--color-primary);
-            color: var(--color-text);
-        }
-
-        .alert-warning {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid var(--color-warning);
-            color: var(--color-text);
-        }
-
-        /* Checklist */
         .checklist-item {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            margin-bottom: 8px;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.875rem;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
         }
 
         .checklist-item input[type="checkbox"] {
             width: 20px;
             height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
         }
 
-        /* Print Styles */
-        @media print {
-            .bottom-nav,
-            .app-header,
-            .btn,
-            .no-print {
-                display: none !important;
-            }
-
-            body {
-                padding-bottom: 0;
-            }
-
-            .card {
-                page-break-inside: avoid;
-            }
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
         }
 
-        /* Modal */
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(30, 41, 59, 0.6);
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .alert-info {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+
         .modal {
-            display: none;
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            padding: 20px;
-            overflow-y: auto;
-        }
-
-        .modal.active {
+            background: rgba(0, 0, 0, 0.8);
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
         }
 
         .modal-content {
-            background: var(--color-bg);
-            border-radius: 12px;
-            padding: 24px;
-            max-width: 500px;
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            max-width: 400px;
             width: 100%;
             max-height: 80vh;
             overflow-y: auto;
         }
 
-        .modal-header {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 16px;
+        .modal-content h3 {
+            margin-bottom: 1rem;
         }
 
-        .modal-footer {
-            margin-top: 24px;
+        .eating-drinking-warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(239, 68, 68, 0.2) 100%);
+            border: 2px solid var(--warning);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin: 0.75rem 0;
+        }
+
+        .eating-drinking-warning strong {
+            display: block;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--warning);
+        }
+
+        .time-restriction {
             display: flex;
-            gap: 12px;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0.5rem 0;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.5rem;
+        }
+
+        .time-restriction span:first-child {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 0.75rem;
+            }
+            
+            .countdown-number {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Onboarding Screen -->
-    <div id="onboardingScreen" class="hidden">
-        <div class="app-header">
-            <h1>SurgeryPrep</h1>
-            <div class="subtitle">Willkommen zur OP-Vorbereitung</div>
-        </div>
-        <div class="container">
-            <div id="onboardingStep1">
-                <div class="card">
-                    <h2>Datenschutz &amp; Hinweise</h2>
-                    <div class="alert alert-info mb-md">
-                        <strong>Wichtiger Hinweis:</strong> Diese App dient nur zur allgemeinen Information und ersetzt keine ärztliche Beratung. Bei medizinischen Fragen wenden Sie sich bitte an Ihr Behandlungsteam.
-                    </div>
-                    <p class="mb-md text-sm">
-                        <strong>Datenschutz:</strong> Alle Ihre Daten werden nur lokal in Ihrem Browser gespeichert. Es findet keine Übertragung an Server oder Cloud-Dienste statt. Sie können Ihre Daten jederzeit in den Einstellungen löschen.
-                    </p>
-                    <p class="text-sm text-muted mb-lg">
-                        Da Gesundheitsdaten besonders geschützt sind, benötigen wir Ihre ausdrückliche Zustimmung zur lokalen Speicherung.
-                    </p>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="acceptDisclaimer">
-                        <label for="acceptDisclaimer">Ich verstehe, dass diese App keine medizinische Beratung ersetzt und nur allgemeine Informationen bietet.</label>
-                    </div>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="acceptPrivacy">
-                        <label for="acceptPrivacy">Ich willige ein, dass meine Angaben (OP-Datum, OP-Typ, optionale Notizen) lokal in meinem Browser gespeichert werden.</label>
-                    </div>
-                    
-                    <button class="btn btn-primary" onclick="app.continueOnboarding()" disabled id="continueBtn1">Weiter</button>
-                </div>
-            </div>
+    <div id="root"></div>
 
-            <div id="onboardingStep2" class="hidden">
-                <div class="card">
-                    <h2>Ihre Operation</h2>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="opDate">OP-Datum *</label>
-                        <input type="date" id="opDate" class="form-input" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="opType">OP-Typ *</label>
-                        <select id="opType" class="form-select" required>
-                            <option value="">Bitte wählen...</option>
-                            <option value="general">Allgemein (Standard)</option>
-                            <option value="knee">Kniearthroskopie</option>
-                            <option value="hernia">Leistenhernie</option>
-                            <option value="gallbladder">Gallenblase (laparoskopisch)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="hospitalName">Krankenhaus/Klinik (optional)</label>
-                        <input type="text" id="hospitalName" class="form-input" placeholder="z.B. Klinikum Musterstadt">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="hospitalPhone">Klinik-Telefon (optional)</label>
-                        <input type="tel" id="hospitalPhone" class="form-input" placeholder="z.B. 05171 123456">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="emergencyContact">Notfallkontakt (optional)</label>
-                        <input type="text" id="emergencyContact" class="form-input" placeholder="Name und Telefon">
-                    </div>
-                    
-                    <button class="btn btn-primary" onclick="app.completeOnboarding()">Fertig &amp; App starten</button>
-                    <button class="btn btn-secondary" onclick="app.previousOnboardingStep()">Zurück</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <script type="text/babel">
+        const { useState, useEffect } = React;
 
-    <!-- Main App -->
-    <div id="mainApp" class="hidden">
-        <div class="app-header">
-            <h1>SurgeryPrep</h1>
-            <div class="subtitle" id="headerSubtitle">Ihre OP-Vorbereitung</div>
-        </div>
+        // Datenmodell und Hilfsfunktionen
+        const OP_TYPES = {
+            'allgemein': 'Allgemein (Standard)',
+            'knie': 'Kniearthroskopie',
+            'leistenhernie': 'Leistenhernie',
+            'galle': 'Gallenblase (laparoskopisch)'
+        };
 
-        <!-- Dashboard View -->
-        <div id="dashboardView" class="container">
-            <div id="countdownCard"></div>
-            
-            <div class="card">
-                <h2>Nächste Schritte</h2>
-                <div id="upcomingTasks"></div>
-            </div>
-            
-            <h2 class="mb-md">Schnellzugriff</h2>
-            <div class="quick-actions">
-                <div class="quick-action" onclick="app.showView('timeline')">
-                    <div class="quick-action-icon">📋</div>
-                    <div class="quick-action-label">Timeline</div>
-                </div>
-                <div class="quick-action" onclick="app.showView('info')">
-                    <div class="quick-action-icon">ℹ️</div>
-                    <div class="quick-action-label">OP-Infos</div>
-                </div>
-                <div class="quick-action" onclick="app.showView('warnings')">
-                    <div class="quick-action-icon">⚠️</div>
-                    <div class="quick-action-label">Warnzeichen</div>
-                </div>
-                <div class="quick-action" onclick="app.showView('documents')">
-                    <div class="quick-action-icon">📄</div>
-                    <div class="quick-action-label">Dokumente</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Timeline View -->
-        <div id="timelineView" class="container hidden">
-            <div class="progress-container">
-                <div class="progress-label">
-                    <span>Fortschritt</span>
-                    <span id="progressText">0 / 0</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-                </div>
-            </div>
-            
-            <div class="filter-tabs">
-                <button class="filter-tab active" onclick="app.filterTasks('all')">Alle</button>
-                <button class="filter-tab" onclick="app.filterTasks('open')">Offen</button>
-                <button class="filter-tab" onclick="app.filterTasks('completed')">Erledigt</button>
-            </div>
-            
-            <div id="timelineItems"></div>
-            
-            <div class="alert alert-info">
-                <strong>Hinweis:</strong> Diese Aufgaben sind allgemeine Empfehlungen. Folgen Sie immer den spezifischen Anweisungen Ihres Behandlungsteams.
-            </div>
-        </div>
-
-        <!-- Info View -->
-        <div id="infoView" class="container hidden">
-            <div class="card">
-                <div class="info-tabs">
-                    <button class="info-tab active" onclick="app.showInfoTab('procedure')">Ablauf</button>
-                    <button class="info-tab" onclick="app.showInfoTab('preparation')">Vorbereitung</button>
-                    <button class="info-tab" onclick="app.showInfoTab('aftercare')">Nach der OP</button>
-                    <button class="info-tab" onclick="app.showInfoTab('faq')">Häufige Fragen</button>
-                </div>
-                
-                <div id="infoContent"></div>
-            </div>
-        </div>
-
-        <!-- Warnings View -->
-        <div id="warningsView" class="container hidden">
-            <div class="emergency-banner">
-                ⚠️ Bei akuten Notfällen sofort 112 anrufen!
-            </div>
-            
-            <div class="card">
-                <h2>Wann Sie Hilfe holen sollten</h2>
-                <p class="mb-md text-sm">Kontaktieren Sie umgehend ärztliche Hilfe, wenn eines dieser Symptome auftritt:</p>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">🩸</div>
-                    <div>
-                        <strong>Starke oder zunehmende Blutung</strong>
-                        <p class="text-sm text-muted">Die nicht durch Druckverband zu stoppen ist</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">🫁</div>
-                    <div>
-                        <strong>Atemnot oder Kurzatmigkeit</strong>
-                        <p class="text-sm text-muted">Plötzlich auftretend oder sich verschlechternd</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">🌡️</div>
-                    <div>
-                        <strong>Hohes Fieber (über 38,5°C)</strong>
-                        <p class="text-sm text-muted">Besonders mit Schüttelfrost</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">💊</div>
-                    <div>
-                        <strong>Starke Schmerzen</strong>
-                        <p class="text-sm text-muted">Die sich mit verordneten Schmerzmitteln nicht lindern lassen</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">🔴</div>
-                    <div>
-                        <strong>Starke Rötung, Schwellung oder Überwärmung</strong>
-                        <p class="text-sm text-muted">Im Bereich der OP-Wunde</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">💔</div>
-                    <div>
-                        <strong>Brustschmerzen</strong>
-                        <p class="text-sm text-muted">Besonders mit Ausstrahlung in Arm oder Kiefer</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">🧠</div>
-                    <div>
-                        <strong>Verwirrtheit oder Bewusstseinsstörungen</strong>
-                        <p class="text-sm text-muted">Ungewöhnliche Schläfrigkeit oder Desorientierung</p>
-                    </div>
-                </div>
-                
-                <div class="warning-item">
-                    <div class="warning-icon">🦵</div>
-                    <div>
-                        <strong>Starke Schwellung eines Beins</strong>
-                        <p class="text-sm text-muted">Mit Schmerzen und Überwärmung (Thrombose-Verdacht)</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div id="hospitalContactCard"></div>
-        </div>
-
-        <!-- Documents View -->
-        <div id="documentsView" class="container hidden">
-            <div class="card">
-                <h2>Packliste für die Klinik</h2>
-                <p class="text-sm text-muted mb-md">Diese Dinge sollten Sie zur Operation mitbringen:</p>
-                
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc1">
-                    <label for="doc1">Personalausweis oder Reisepass</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc2">
-                    <label for="doc2">Krankenversicherungskarte</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc3">
-                    <label for="doc3">Einweisungsschein vom Arzt</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc4">
-                    <label for="doc4">Vorbefunde und Arztbriefe</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc5">
-                    <label for="doc5">Aktuelle Medikamentenliste</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc6">
-                    <label for="doc6">Liste von Allergien und Unverträglichkeiten</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc7">
-                    <label for="doc7">Bequeme, lockere Kleidung</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc8">
-                    <label for="doc8">Hausschuhe oder rutschfeste Socken</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc9">
-                    <label for="doc9">Hygieneartikel (Zahnbürste, etc.)</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc10">
-                    <label for="doc10">Handy-Ladegerät</label>
-                </div>
-                <div class="checklist-item">
-                    <input type="checkbox" id="doc11">
-                    <label for="doc11">Notfallkontakte (Namen &amp; Telefonnummern)</label>
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Was Sie zu Hause lassen sollten</h2>
-                <ul class="text-sm">
-                    <li>Schmuck und Piercings</li>
-                    <li>Make-up und Nagellack</li>
-                    <li>Wertgegenstände</li>
-                    <li>Größere Geldbeträge</li>
-                </ul>
-            </div>
-            
-            <button class="btn btn-primary no-print" onclick="window.print()">📄 Checkliste drucken</button>
-        </div>
-
-        <!-- Settings View -->
-        <div id="settingsView" class="container hidden">
-            <div class="card">
-                <h2>Ihre Daten</h2>
-                
-                <div class="form-group">
-                    <label class="form-label" for="settingsOpDate">OP-Datum</label>
-                    <input type="date" id="settingsOpDate" class="form-input">
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="settingsOpType">OP-Typ</label>
-                    <select id="settingsOpType" class="form-select">
-                        <option value="general">Allgemein (Standard)</option>
-                        <option value="knee">Kniearthroskopie</option>
-                        <option value="hernia">Leistenhernie</option>
-                        <option value="gallbladder">Gallenblase (laparoskopisch)</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="settingsHospitalName">Krankenhaus/Klinik</label>
-                    <input type="text" id="settingsHospitalName" class="form-input">
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="settingsHospitalPhone">Klinik-Telefon</label>
-                    <input type="tel" id="settingsHospitalPhone" class="form-input">
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="settingsEmergencyContact">Notfallkontakt</label>
-                    <input type="text" id="settingsEmergencyContact" class="form-input">
-                </div>
-                
-                <button class="btn btn-primary" onclick="app.saveSettings()">💾 Änderungen speichern</button>
-            </div>
-            
-            <div class="card">
-                <h2>Darstellung</h2>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="darkModeToggle" onchange="app.toggleDarkMode()">
-                    <label for="darkModeToggle">Dunkles Design (Dark Mode)</label>
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Datenschutz</h2>
-                <p class="text-sm text-muted mb-md">Alle Ihre Daten werden ausschließlich lokal in Ihrem Browser gespeichert. Es findet keine Übertragung statt.</p>
-                <button class="btn btn-danger" onclick="app.confirmResetData()">🗑️ Alle Daten löschen</button>
-            </div>
-            
-            <div class="card">
-                <h2>Über SurgeryPrep</h2>
-                <p class="text-sm text-muted">Version 1.0.0</p>
-                <p class="text-sm text-muted mb-md">Eine App zur Unterstützung Ihrer OP-Vorbereitung. Ersetzt keine medizinische Beratung.</p>
-            </div>
-        </div>
-
-        <!-- Bottom Navigation -->
-        <div class="bottom-nav">
-            <div class="nav-item active" onclick="app.showView('dashboard')">
-                <div class="nav-icon">🏠</div>
-                <div class="nav-label">Start</div>
-            </div>
-            <div class="nav-item" onclick="app.showView('timeline')">
-                <div class="nav-icon">📋</div>
-                <div class="nav-label">Timeline</div>
-            </div>
-            <div class="nav-item" onclick="app.showView('info')">
-                <div class="nav-icon">ℹ️</div>
-                <div class="nav-label">Infos</div>
-            </div>
-            <div class="nav-item" onclick="app.showView('warnings')">
-                <div class="nav-icon">⚠️</div>
-                <div class="nav-label">Warnzeichen</div>
-            </div>
-            <div class="nav-item" onclick="app.showView('settings')">
-                <div class="nav-icon">⚙️</div>
-                <div class="nav-label">Einstellungen</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Note Modal -->
-    <div id="noteModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">Notiz hinzufügen</div>
-            <textarea id="noteInput" class="form-input" rows="4" placeholder="Ihre persönliche Notiz zu dieser Aufgabe..."></textarea>
-            <div class="modal-footer">
-                <button class="btn btn-primary" onclick="app.saveNote()">Speichern</button>
-                <button class="btn btn-secondary" onclick="app.closeNoteModal()">Abbrechen</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const app = {
-            state: {
-                userProfile: null,
-                tasks: [],
-                currentView: 'dashboard',
-                currentFilter: 'all',
-                currentInfoTab: 'procedure',
-                currentNoteTaskId: null,
-                onboardingStep: 1
-            },
-
-            init() {
-                this.loadState();
-                
-                if (!this.state.userProfile || !this.state.userProfile.consentGiven) {
-                    this.showOnboarding();
-                } else {
-                    this.checkOpDateValidity();
-                    this.initializeTasks();
-                    this.showMainApp();
-                    this.showView('dashboard');
+        const getDefaultTasks = (opType) => {
+            const baseTasks = [
+                {
+                    id: 'task-14-1',
+                    phase: 'D-14',
+                    daysOffset: -14,
+                    emoji: '📋',
+                    title: 'Unterlagen sammeln',
+                    description: 'Sammeln Sie alle wichtigen Dokumente: Einweisung, Vorbefunde, Laborergebnisse und frühere Arztbriefe.',
+                    completed: false
+                },
+                {
+                    id: 'task-14-2',
+                    phase: 'D-14',
+                    daysOffset: -14,
+                    emoji: '💊',
+                    title: 'Medikamentenliste aktualisieren',
+                    description: 'Erstellen Sie eine vollständige Liste Ihrer aktuellen Medikamente, Dosierungen und bekannter Allergien.',
+                    completed: false
+                },
+                {
+                    id: 'task-7-1',
+                    phase: 'D-7',
+                    daysOffset: -7,
+                    emoji: '🚗',
+                    title: 'Transport organisieren',
+                    description: 'Planen Sie Ihre An- und Abreise. Sie dürfen nach einer Narkose nicht selbst Auto fahren.',
+                    completed: false
+                },
+                {
+                    id: 'task-7-2',
+                    phase: 'D-7',
+                    daysOffset: -7,
+                    emoji: '❓',
+                    title: 'Fragen notieren',
+                    description: 'Schreiben Sie alle Fragen auf, die Sie dem Behandlungsteam stellen möchten.',
+                    completed: false
+                },
+                {
+                    id: 'task-3-1',
+                    phase: 'D-3',
+                    daysOffset: -3,
+                    emoji: '🏠',
+                    title: 'Haushalt vorbereiten',
+                    description: 'Erledigen Sie Einkäufe und bereiten Sie einfache Mahlzeiten vor. Räumen Sie Stolperfallen aus dem Weg.',
+                    completed: false
+                },
+                {
+                    id: 'task-1-1',
+                    phase: 'D-1',
+                    daysOffset: -1,
+                    emoji: '✅',
+                    title: 'Letzte Absprachen prüfen',
+                    description: 'Bestätigen Sie Uhrzeit und Ort. Folgen Sie den Anweisungen zur Nüchternheit Ihres Behandlungsteams.',
+                    completed: false
+                },
+                {
+                    id: 'task-1-2',
+                    phase: 'D-1',
+                    daysOffset: -1,
+                    emoji: '🚫🍽️',
+                    title: 'Essens- und Trinkregeln beachten',
+                    description: 'WICHTIG: 8 Stunden vor der OP nichts mehr essen. 2 Stunden vor der OP nichts mehr trinken (auch kein Wasser).',
+                    completed: false,
+                    isWarning: true
+                },
+                {
+                    id: 'task-0-1',
+                    phase: 'OP-Tag',
+                    daysOffset: 0,
+                    emoji: '⏰',
+                    title: 'Pünktlich ankommen',
+                    description: 'Planen Sie einen Zeitpuffer ein. Bringen Sie alle erforderlichen Unterlagen mit.',
+                    completed: false
+                },
+                {
+                    id: 'task-0-2',
+                    phase: 'OP-Tag',
+                    daysOffset: 0,
+                    emoji: '💍',
+                    title: 'Schmuck und Make-up vermeiden',
+                    description: 'Entfernen Sie Schmuck, Piercings, Nagellack und Make-up vor der Ankunft.',
+                    completed: false
+                },
+                {
+                    id: 'task-1-3',
+                    phase: 'D+1',
+                    daysOffset: 1,
+                    emoji: '🛌',
+                    title: 'Schonung und Beobachtung',
+                    description: 'Ruhen Sie sich aus und achten Sie auf Warnzeichen. Folgen Sie den Anweisungen Ihres Behandlungsteams.',
+                    completed: false
+                },
+                {
+                    id: 'task-7-3',
+                    phase: 'D+7',
+                    daysOffset: 7,
+                    emoji: '🏥',
+                    title: 'Kontrolltermin prüfen',
+                    description: 'Denken Sie an Ihren Kontrolltermin oder Verbandswechsel nach Plan Ihrer Klinik.',
+                    completed: false
                 }
-                
-                this.setupEventListeners();
-            },
+            ];
 
-            setupEventListeners() {
-                const disclaimer = document.getElementById('acceptDisclaimer');
-                const privacy = document.getElementById('acceptPrivacy');
-                const continueBtn = document.getElementById('continueBtn1');
+            return baseTasks;
+        };
+
+        const calculateDaysUntilOp = (opDate) => {
+            if (!opDate) return null;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const op = new Date(opDate);
+            op.setHours(0, 0, 0, 0);
+            const diffTime = op - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        };
+
+        const SurgeryPrepApp = () => {
+            const [currentView, setCurrentView] = useState('onboarding');
+            const [onboardingStep, setOnboardingStep] = useState(0);
+            const [userProfile, setUserProfile] = useState({
+                opDate: '',
+                opType: '',
+                hospitalName: '',
+                hospitalPhone: '',
+                emergencyContact: '',
+                wantsReminders: false,
+                consentGiven: false,
+                privacyAccepted: false
+            });
+            const [tasks, setTasks] = useState([]);
+            const [filter, setFilter] = useState('all');
+            const [activeTab, setActiveTab] = useState('ablauf');
+            const [showNoteModal, setShowNoteModal] = useState(false);
+            const [currentTaskForNote, setCurrentTaskForNote] = useState(null);
+            const [packingList, setPackingList] = useState([
+                { id: 'pack-1', text: 'Personalausweis', checked: false },
+                { id: 'pack-2', text: 'Krankenversicherungskarte', checked: false },
+                { id: 'pack-3', text: 'Einweisung und Unterlagen', checked: false },
+                { id: 'pack-4', text: 'Medikamentenliste', checked: false },
+                { id: 'pack-5', text: 'Bequeme Kleidung', checked: false },
+                { id: 'pack-6', text: 'Ladegerät für Smartphone', checked: false },
+                { id: 'pack-7', text: 'Hausschuhe', checked: false }
+            ]);
+
+            // LocalStorage laden
+            useEffect(() => {
+                const savedProfile = localStorage.getItem('surgeryPrepProfile');
+                const savedTasks = localStorage.getItem('surgeryPrepTasks');
+                const savedPacking = localStorage.getItem('surgeryPrepPacking');
                 
-                if (disclaimer && privacy && continueBtn) {
-                    const checkConsent = () => {
-                        continueBtn.disabled = !(disclaimer.checked && privacy.checked);
-                    };
-                    disclaimer.addEventListener('change', checkConsent);
-                    privacy.addEventListener('change', checkConsent);
+                if (savedProfile) {
+                    const profile = JSON.parse(savedProfile);
+                    setUserProfile(profile);
+                    if (profile.opDate && profile.consentGiven && profile.privacyAccepted) {
+                        setCurrentView('dashboard');
+                    }
                 }
-            },
+                if (savedTasks) {
+                    setTasks(JSON.parse(savedTasks));
+                }
+                if (savedPacking) {
+                    setPackingList(JSON.parse(savedPacking));
+                }
+            }, []);
 
-            showOnboarding() {
-                document.getElementById('onboardingScreen').classList.remove('hidden');
-                document.getElementById('mainApp').classList.add('hidden');
-                document.getElementById('onboardingStep1').classList.remove('hidden');
-                document.getElementById('onboardingStep2').classList.add('hidden');
-            },
+            // LocalStorage speichern
+            useEffect(() => {
+                if (userProfile.opDate) {
+                    localStorage.setItem('surgeryPrepProfile', JSON.stringify(userProfile));
+                }
+            }, [userProfile]);
 
-            continueOnboarding() {
-                document.getElementById('onboardingStep1').classList.add('hidden');
-                document.getElementById('onboardingStep2').classList.remove('hidden');
-                
-                const tomorrow = new Date();
-                tomorrow.setDate(tomorrow.getDate() + 1);
-                document.getElementById('opDate').setAttribute('min', tomorrow.toISOString().split('T')[0]);
-            },
+            useEffect(() => {
+                if (tasks.length > 0) {
+                    localStorage.setItem('surgeryPrepTasks', JSON.stringify(tasks));
+                }
+            }, [tasks]);
 
-            previousOnboardingStep() {
-                document.getElementById('onboardingStep2').classList.add('hidden');
-                document.getElementById('onboardingStep1').classList.remove('hidden');
-            },
+            useEffect(() => {
+                localStorage.setItem('surgeryPrepPacking', JSON.stringify(packingList));
+            }, [packingList]);
 
-            completeOnboarding() {
-                const opDate = document.getElementById('opDate').value;
-                const opType = document.getElementById('opType').value;
-                
-                if (!opDate || !opType) {
-                    alert('Bitte füllen Sie die Pflichtfelder aus.');
+            const startOnboarding = () => {
+                if (onboardingStep === 0 && (!userProfile.consentGiven || !userProfile.privacyAccepted)) {
+                    alert('Bitte akzeptieren Sie den Haftungsausschluss und Datenschutzhinweis.');
                     return;
                 }
-                
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                const selectedDate = new Date(opDate);
-                
-                if (selectedDate < today) {
-                    alert('Das OP-Datum muss in der Zukunft liegen.');
-                    return;
+                if (onboardingStep === 1) {
+                    if (!userProfile.opDate) {
+                        alert('Bitte wählen Sie ein OP-Datum.');
+                        return;
+                    }
+                    if (!userProfile.opType) {
+                        alert('Bitte wählen Sie einen OP-Typ.');
+                        return;
+                    }
                 }
                 
-                this.state.userProfile = {
-                    opDate: opDate,
-                    opType: opType,
-                    hospitalName: document.getElementById('hospitalName').value,
-                    hospitalPhone: document.getElementById('hospitalPhone').value,
-                    emergencyContact: document.getElementById('emergencyContact').value,
-                    consentGiven: true,
-                    createdAt: new Date().toISOString()
-                };
-                
-                this.saveState();
-                this.initializeTasks();
-                this.showMainApp();
-                this.showView('dashboard');
-            },
-
-            showMainApp() {
-                document.getElementById('onboardingScreen').classList.add('hidden');
-                document.getElementById('mainApp').classList.remove('hidden');
-            },
-
-            initializeTasks() {
-                if (this.state.tasks.length > 0) {
-                    this.recalculateTasks();
-                    return;
-                }
-                
-                const opDate = new Date(this.state.userProfile.opDate);
-                const tasksTemplate = this.getTasksTemplate();
-                
-                this.state.tasks = tasksTemplate.map((task, index) => {
-                    const taskDate = new Date(opDate);
-                    taskDate.setDate(taskDate.getDate() + task.daysOffset);
-                    
-                    return {
-                        id: `task-${index}`,
-                        phase: task.phase,
-                        title: task.title,
-                        description: task.description,
-                        daysOffset: task.daysOffset,
-                        date: taskDate.toISOString(),
-                        completed: false,
-                        note: ''
-                    };
-                });
-                
-                this.saveState();
-            },
-
-            recalculateTasks() {
-                const opDate = new Date(this.state.userProfile.opDate);
-                
-                this.state.tasks = this.state.tasks.map(task => {
-                    const taskDate = new Date(opDate);
-                    taskDate.setDate(taskDate.getDate() + task.daysOffset);
-                    task.date = taskDate.toISOString();
-                    return task;
-                });
-                
-                this.saveState();
-            },
-
-            getTasksTemplate() {
-                const baseTemplate = [
-                    {
-                        phase: '2 Wochen vorher',
-                        title: 'Unterlagen sammeln',
-                        description: 'Einweisungsschein, Vorbefunde und Arztbriefe zusammenstellen.',
-                        daysOffset: -14
-                    },
-                    {
-                        phase: '2 Wochen vorher',
-                        title: 'Medikamentenliste aktualisieren',
-                        description: 'Alle aktuellen Medikamente auflisten und Allergien notieren.',
-                        daysOffset: -14
-                    },
-                    {
-                        phase: '1 Woche vorher',
-                        title: 'Transport organisieren',
-                        description: 'Anreise und Abholung nach der OP planen.',
-                        daysOffset: -7
-                    },
-                    {
-                        phase: '1 Woche vorher',
-                        title: 'Fragen notieren',
-                        description: 'Offene Fragen für das Aufklärungsgespräch aufschreiben.',
-                        daysOffset: -7
-                    },
-                    {
-                        phase: '3 Tage vorher',
-                        title: 'Haushalt vorbereiten',
-                        description: 'Einkaufen, leichte Mahlzeiten vorbereiten, Wohnung aufräumen.',
-                        daysOffset: -3
-                    },
-                    {
-                        phase: '1 Tag vorher',
-                        title: 'Letzte Absprachen prüfen',
-                        description: 'Uhrzeit, Ankunftsort und Nüchternheit nach Anweisung Ihres Teams beachten.',
-                        daysOffset: -1
-                    },
-                    {
-                        phase: '1 Tag vorher',
-                        title: 'Tasche packen',
-                        description: 'Alle wichtigen Dokumente und persönliche Gegenstände einpacken.',
-                        daysOffset: -1
-                    },
-                    {
-                        phase: 'OP-Tag',
-                        title: 'Pünktlich ankommen',
-                        description: 'Zeitpuffer einplanen, um stressfrei anzukommen.',
-                        daysOffset: 0
-                    },
-                    {
-                        phase: 'OP-Tag',
-                        title: 'Hinweise beachten',
-                        description: 'Kein Schmuck, Make-up oder Nagellack. Bequeme Kleidung tragen.',
-                        daysOffset: 0
-                    },
-                    {
-                        phase: '1 Tag danach',
-                        title: 'Schonung & Beobachtung',
-                        description: 'Ruhe halten und auf Warnzeichen achten.',
-                        daysOffset: 1
-                    },
-                    {
-                        phase: '1 Woche danach',
-                        title: 'Kontrolltermin prüfen',
-                        description: 'Nachsorgetermin oder Verbandswechsel nach Plan Ihrer Klinik wahrnehmen.',
-                        daysOffset: 7
-                    }
-                ];
-                
-                const opType = this.state.userProfile.opType;
-                const additionalTasks = this.getOpSpecificTasks(opType);
-                
-                return [...baseTemplate, ...additionalTasks].sort((a, b) => a.daysOffset - b.daysOffset);
-            },
-
-            getOpSpecificTasks(opType) {
-                const tasks = {
-                    knee: [
-                        {
-                            phase: '1 Woche vorher',
-                            title: 'Gehhilfen besorgen',
-                            description: 'Falls vom Arzt empfohlen, Krücken oder Gehstock organisieren.',
-                            daysOffset: -7
-                        },
-                        {
-                            phase: '3 Tage vorher',
-                            title: 'Wohnung anpassen',
-                            description: 'Stolperfallen entfernen, rutschfeste Unterlagen besorgen.',
-                            daysOffset: -3
-                        }
-                    ],
-                    hernia: [
-                        {
-                            phase: '3 Tage vorher',
-                            title: 'Schweres Heben vermeiden',
-                            description: 'Bereits vor der OP auf schwere körperliche Belastung verzichten.',
-                            daysOffset: -3
-                        }
-                    ],
-                    gallbladder: [
-                        {
-                            phase: '1 Woche vorher',
-                            title: 'Ernährung anpassen',
-                            description: 'Leichte, fettarme Kost bevorzugen.',
-                            daysOffset: -7
-                        }
-                    ],
-                    general: []
-                };
-                
-                return tasks[opType] || [];
-            },
-
-            showView(viewName) {
-                const views = ['dashboard', 'timeline', 'info', 'warnings', 'documents', 'settings'];
-                views.forEach(view => {
-                    const element = document.getElementById(`${view}View`);
-                    if (element) {
-                        element.classList.add('hidden');
-                    }
-                });
-                
-                const targetView = document.getElementById(`${viewName}View`);
-                if (targetView) {
-                    targetView.classList.remove('hidden');
-                }
-                
-                document.querySelectorAll('.nav-item').forEach((item, index) => {
-                    if (views[index] === viewName) {
-                        item.classList.add('active');
-                    } else {
-                        item.classList.remove('active');
-                    }
-                });
-                
-                this.state.currentView = viewName;
-                
-                if (viewName === 'dashboard') this.renderDashboard();
-                if (viewName === 'timeline') this.renderTimeline();
-                if (viewName === 'info') this.renderInfo();
-                if (viewName === 'warnings') this.renderWarnings();
-                if (viewName === 'settings') this.renderSettings();
-            },
-
-            renderDashboard() {
-                this.renderCountdown();
-                this.renderUpcomingTasks();
-            },
-
-            renderCountdown() {
-                const opDate = new Date(this.state.userProfile.opDate);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                opDate.setHours(0, 0, 0, 0);
-                
-                const diffTime = opDate - today;
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                
-                let countdownHTML = '';
-                
-                if (diffDays > 0) {
-                    countdownHTML = `
-                        <div class="countdown">
-                            <div class="countdown-number">${diffDays}</div>
-                            <div class="countdown-label">${diffDays === 1 ? 'Tag' : 'Tage'} bis zur Operation</div>
-                        </div>
-                    `;
-                } else if (diffDays === 0) {
-                    countdownHTML = `
-                        <div class="countdown">
-                            <div class="countdown-number">Heute</div>
-                            <div class="countdown-label">ist Ihr OP-Tag</div>
-                        </div>
-                    `;
+                if (onboardingStep < 2) {
+                    setOnboardingStep(onboardingStep + 1);
                 } else {
-                    countdownHTML = `
-                        <div class="countdown">
-                            <div class="countdown-number">${Math.abs(diffDays)}</div>
-                            <div class="countdown-label">${Math.abs(diffDays) === 1 ? 'Tag' : 'Tage'} nach der Operation</div>
-                        </div>
-                    `;
+                    // Onboarding abschließen
+                    const defaultTasks = getDefaultTasks(userProfile.opType);
+                    setTasks(defaultTasks);
+                    setCurrentView('dashboard');
                 }
-                
-                document.getElementById('countdownCard').innerHTML = countdownHTML;
-                
-                const opTypeName = this.getOpTypeName(this.state.userProfile.opType);
-                document.getElementById('headerSubtitle').textContent = opTypeName;
-            },
+            };
 
-            renderUpcomingTasks() {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                
-                const upcomingTasks = this.state.tasks
-                    .filter(task => !task.completed)
-                    .filter(task => {
-                        const taskDate = new Date(task.date);
-                        taskDate.setHours(0, 0, 0, 0);
-                        return taskDate >= today;
-                    })
-                    .slice(0, 3);
-                
-                let html = '';
-                
-                if (upcomingTasks.length === 0) {
-                    html = '<p class="text-muted text-sm">Keine anstehenden Aufgaben mehr. Alles vorbereitet! ✓</p>';
-                } else {
-                    upcomingTasks.forEach(task => {
-                        html += `
-                            <div class="timeline-item" style="margin-bottom: 12px;">
-                                <div class="timeline-header">
-                                    <div class="timeline-content">
-                                        <span class="timeline-phase">${task.phase}</span>
-                                        <div class="timeline-title">${task.title}</div>
-                                        <div class="timeline-description">${task.description}</div>
-                                    </div>
-                                </div>
+            const toggleTaskComplete = (taskId) => {
+                setTasks(tasks.map(task => 
+                    task.id === taskId ? { ...task, completed: !task.completed } : task
+                ));
+            };
+
+            const getFilteredTasks = () => {
+                if (filter === 'all') return tasks;
+                if (filter === 'open') return tasks.filter(t => !t.completed);
+                if (filter === 'completed') return tasks.filter(t => t.completed);
+                return tasks;
+            };
+
+            const getProgressPercentage = () => {
+                if (tasks.length === 0) return 0;
+                const completed = tasks.filter(t => t.completed).length;
+                return Math.round((completed / tasks.length) * 100);
+            };
+
+            const daysUntilOp = calculateDaysUntilOp(userProfile.opDate);
+
+            const resetAllData = () => {
+                if (confirm('Möchten Sie wirklich alle Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
+                    localStorage.clear();
+                    window.location.reload();
+                }
+            };
+
+            const togglePackingItem = (id) => {
+                setPackingList(packingList.map(item =>
+                    item.id === id ? { ...item, checked: !item.checked } : item
+                ));
+            };
+
+            // Onboarding Screens
+            if (currentView === 'onboarding') {
+                if (onboardingStep === 0) {
+                    return (
+                        <div className="app-container">
+                            <div className="header">
+                                <h1>🏥 SurgeryPrep</h1>
+                                <p>Ihre digitale OP-Vorbereitung</p>
                             </div>
-                        `;
-                    });
-                }
-                
-                document.getElementById('upcomingTasks').innerHTML = html;
-            },
+                            <div className="content">
+                                <div className="card">
+                                    <h2>Willkommen! 👋</h2>
+                                    <p style={{marginBottom: '1rem', lineHeight: '1.6'}}>
+                                        Diese App hilft Ihnen, sich optimal auf Ihre Operation vorzubereiten.
+                                        Sie erhalten eine personalisierte Checkliste und wichtige Informationen.
+                                    </p>
+                                    
+                                    <div className="alert alert-info">
+                                        <strong>ℹ️ Wichtiger Hinweis:</strong><br/>
+                                        Diese App ersetzt keine ärztliche Beratung. Alle Informationen dienen nur zur allgemeinen Orientierung.
+                                        Befolgen Sie immer die spezifischen Anweisungen Ihres Behandlungsteams.
+                                    </div>
 
-            renderTimeline() {
-                this.updateProgress();
-                this.renderTimelineItems();
-            },
+                                    <div className="alert alert-info">
+                                        <strong>🔒 Datenschutz:</strong><br/>
+                                        Ihre Daten werden nur lokal auf Ihrem Gerät gespeichert und verlassen niemals Ihr Gerät.
+                                        Es erfolgt keine Übertragung an Server oder Dritte.
+                                    </div>
 
-            updateProgress() {
-                const total = this.state.tasks.length;
-                const completed = this.state.tasks.filter(t => t.completed).length;
-                const percentage = total > 0 ? (completed / total * 100).toFixed(0) : 0;
-                
-                document.getElementById('progressText').textContent = `${completed} / ${total}`;
-                document.getElementById('progressFill').style.width = `${percentage}%`;
-            },
+                                    <div className="checkbox-group">
+                                        <input 
+                                            type="checkbox" 
+                                            id="consent"
+                                            checked={userProfile.consentGiven}
+                                            onChange={(e) => setUserProfile({...userProfile, consentGiven: e.target.checked})}
+                                        />
+                                        <label htmlFor="consent">
+                                            Ich verstehe, dass diese App keine medizinische Beratung ersetzt und nur allgemeine Informationen bietet.
+                                        </label>
+                                    </div>
 
-            renderTimelineItems() {
-                const filter = this.state.currentFilter;
-                let tasks = this.state.tasks;
-                
-                if (filter === 'open') {
-                    tasks = tasks.filter(t => !t.completed);
-                } else if (filter === 'completed') {
-                    tasks = tasks.filter(t => t.completed);
-                }
-                
-                let html = '';
-                
-                tasks.forEach(task => {
-                    const taskDate = new Date(task.date);
-                    const dateStr = taskDate.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-                    
-                    html += `
-                        <div class="timeline-item ${task.completed ? 'completed' : ''}">
-                            <div class="timeline-header">
-                                <input type="checkbox" class="timeline-checkbox" 
-                                    ${task.completed ? 'checked' : ''} 
-                                    onchange="app.toggleTask('${task.id}')">
-                                <div class="timeline-content">
-                                    <span class="timeline-phase">${task.phase} • ${dateStr}</span>
-                                    <div class="timeline-title">${task.title}</div>
-                                    <div class="timeline-description">${task.description}</div>
-                                    ${task.note ? `<div class="timeline-note">📝 ${task.note}</div>` : ''}
-                                    <button class="add-note-btn" onclick="app.openNoteModal('${task.id}')">
-                                        ${task.note ? '✏️ Notiz bearbeiten' : '➕ Notiz hinzufügen'}
+                                    <div className="checkbox-group">
+                                        <input 
+                                            type="checkbox" 
+                                            id="privacy"
+                                            checked={userProfile.privacyAccepted}
+                                            onChange={(e) => setUserProfile({...userProfile, privacyAccepted: e.target.checked})}
+                                        />
+                                        <label htmlFor="privacy">
+                                            Ich verstehe, dass meine Daten lokal auf meinem Gerät gespeichert werden (DSGVO-konform).
+                                        </label>
+                                    </div>
+
+                                    <button className="btn" onClick={startOnboarding}>
+                                        Weiter ➔
                                     </button>
                                 </div>
                             </div>
                         </div>
-                    `;
-                });
-                
-                if (html === '') {
-                    html = '<p class="text-muted text-sm text-center">Keine Aufgaben in dieser Kategorie.</p>';
+                    );
                 }
-                
-                document.getElementById('timelineItems').innerHTML = html;
-            },
 
-            toggleTask(taskId) {
-                const task = this.state.tasks.find(t => t.id === taskId);
-                if (task) {
-                    task.completed = !task.completed;
-                    this.saveState();
-                    this.renderTimeline();
-                }
-            },
+                if (onboardingStep === 1) {
+                    return (
+                        <div className="app-container">
+                            <div className="header">
+                                <h1>🏥 SurgeryPrep</h1>
+                                <p>Schritt 1 von 2</p>
+                            </div>
+                            <div className="content">
+                                <div className="card">
+                                    <h2>📅 OP-Informationen</h2>
+                                    
+                                    <div className="input-group">
+                                        <label htmlFor="opDate">OP-Datum *</label>
+                                        <input 
+                                            type="date" 
+                                            id="opDate"
+                                            value={userProfile.opDate}
+                                            min={new Date().toISOString().split('T')[0]}
+                                            onChange={(e) => setUserProfile({...userProfile, opDate: e.target.value})}
+                                        />
+                                    </div>
 
-            filterTasks(filter) {
-                this.state.currentFilter = filter;
-                
-                document.querySelectorAll('.filter-tab').forEach(tab => {
-                    tab.classList.remove('active');
-                });
-                event.target.classList.add('active');
-                
-                this.renderTimelineItems();
-            },
+                                    <div className="input-group">
+                                        <label htmlFor="opType">OP-Typ *</label>
+                                        <select 
+                                            id="opType"
+                                            value={userProfile.opType}
+                                            onChange={(e) => setUserProfile({...userProfile, opType: e.target.value})}
+                                        >
+                                            <option value="">Bitte wählen...</option>
+                                            {Object.entries(OP_TYPES).map(([key, label]) => (
+                                                <option key={key} value={key}>{label}</option>
+                                            ))}
+                                        </select>
+                                    </div>
 
-            openNoteModal(taskId) {
-                this.state.currentNoteTaskId = taskId;
-                const task = this.state.tasks.find(t => t.id === taskId);
-                
-                document.getElementById('noteInput').value = task ? task.note : '';
-                document.getElementById('noteModal').classList.add('active');
-            },
-
-            closeNoteModal() {
-                document.getElementById('noteModal').classList.remove('active');
-                this.state.currentNoteTaskId = null;
-            },
-
-            saveNote() {
-                const note = document.getElementById('noteInput').value.trim();
-                const task = this.state.tasks.find(t => t.id === this.state.currentNoteTaskId);
-                
-                if (task) {
-                    task.note = note;
-                    this.saveState();
-                    this.renderTimeline();
-                }
-                
-                this.closeNoteModal();
-            },
-
-            renderInfo() {
-                this.showInfoTab(this.state.currentInfoTab);
-            },
-
-            showInfoTab(tabName) {
-                this.state.currentInfoTab = tabName;
-                
-                document.querySelectorAll('.info-tab').forEach(tab => {
-                    tab.classList.remove('active');
-                });
-                event?.target?.classList?.add('active') || document.querySelectorAll('.info-tab')[0].classList.add('active');
-                
-                const content = this.getInfoContent(this.state.userProfile.opType, tabName);
-                document.getElementById('infoContent').innerHTML = `<div class="tab-content active">${content}</div>`;
-            },
-
-            getInfoContent(opType, tab) {
-                const content = {
-                    general: {
-                        procedure: `
-                            <h3>Wie läuft die Operation ab?</h3>
-                            <ul>
-                                <li>Aufnahme und Vorbereitung in der Klinik</li>
-                                <li>Aufklärungsgespräch mit dem Anästhesisten</li>
-                                <li>Vorbereitung im OP-Bereich</li>
-                                <li>Narkose oder örtliche Betäubung nach Anweisung</li>
-                                <li>Durchführung des Eingriffs</li>
-                                <li>Aufwachphase im Aufwachraum</li>
-                                <li>Verlegung auf Station oder nach Hause</li>
-                            </ul>
-                            <p class="text-sm text-muted">Die genaue Dauer und der Ablauf werden von Ihrem Behandlungsteam erklärt.</p>
-                        `,
-                        preparation: `
-                            <h3>Wie bereite ich mich vor?</h3>
-                            <ul>
-                                <li>Folgen Sie den Nüchternheitsanweisungen Ihrer Klinik</li>
-                                <li>Nehmen Sie nur die vom Arzt freigegebenen Medikamente</li>
-                                <li>Vermeiden Sie Alkohol und Nikotin vor der OP</li>
-                                <li>Duschen Sie am OP-Tag</li>
-                                <li>Tragen Sie keine Wertsachen, Schmuck oder Make-up</li>
-                                <li>Bringen Sie alle wichtigen Unterlagen mit</li>
-                                <li>Organisieren Sie Abholung und Begleitung</li>
-                            </ul>
-                        `,
-                        aftercare: `
-                            <h3>Was passiert nach der OP?</h3>
-                            <ul>
-                                <li>Ruhe und Schonung nach ärztlicher Anweisung</li>
-                                <li>Schmerzmittel nach Verordnung einnehmen</li>
-                                <li>Wunde trocken und sauber halten</li>
-                                <li>Auf Warnzeichen achten (siehe Warnzeichen-Tab)</li>
-                                <li>Kontrolltermine wahrnehmen</li>
-                                <li>Körperliche Belastung langsam steigern</li>
-                                <li>Bei Fragen Kontakt zum Behandlungsteam aufnehmen</li>
-                            </ul>
-                        `,
-                        faq: `
-                            <h3>Häufige Fragen</h3>
-                            <p><strong>Darf ich vor der OP etwas trinken?</strong><br>
-                            Folgen Sie strikt den Anweisungen Ihrer Klinik zur Nüchternheit.</p>
-                            
-                            <p><strong>Wann darf ich wieder Auto fahren?</strong><br>
-                            Erst nach ausdrücklicher Freigabe durch Ihren Arzt.</p>
-                            
-                            <p><strong>Wie lange bin ich krankgeschrieben?</strong><br>
-                            Dies hängt von der Art des Eingriffs ab. Ihr Arzt wird Sie beraten.</p>
-                            
-                            <p><strong>Was mache ich bei Schmerzen?</strong><br>
-                            Nehmen Sie die verordneten Schmerzmittel. Bei sehr starken Schmerzen kontaktieren Sie Ihre Klinik.</p>
-                        `
-                    },
-                    knee: {
-                        procedure: `
-                            <h3>Ablauf Kniearthroskopie</h3>
-                            <ul>
-                                <li>Minimalinvasiver Eingriff durch kleine Hautschnitte</li>
-                                <li>Meist in Vollnarkose oder Spinalanästhesie</li>
-                                <li>Kamera und Instrumente werden ins Knie eingeführt</li>
-                                <li>Behandlung des Meniskus, Knorpels oder Kreuzbands</li>
-                                <li>Dauer meist 30-60 Minuten</li>
-                                <li>Oft ambulant oder mit kurzer Übernachtung</li>
-                            </ul>
-                        `,
-                        preparation: `
-                            <h3>Vorbereitung Kniearthroskopie</h3>
-                            <ul>
-                                <li>Gehhilfen (Krücken) vorher besorgen, falls empfohlen</li>
-                                <li>Wohnung auf Einschränkungen vorbereiten (Teppiche entfernen)</li>
-                                <li>Blutverdünner nur nach Rücksprache absetzen</li>
-                                <li>Knie am OP-Tag nicht eincremen</li>
-                                <li>Lockere Hose mitbringen</li>
-                            </ul>
-                        `,
-                        aftercare: `
-                            <h3>Nach der Kniearthroskopie</h3>
-                            <ul>
-                                <li>Knie hochlagern und kühlen</li>
-                                <li>Gehstützen nach Anweisung verwenden</li>
-                                <li>Physiotherapie wie verordnet durchführen</li>
-                                <li>Verbandswechsel nach Plan</li>
-                                <li>Sport und schwere Belastung vermeiden (nach ärztlichem Rat)</li>
-                                <li>Auf Schwellung und Rötung achten</li>
-                            </ul>
-                        `,
-                        faq: `
-                            <h3>Häufige Fragen zur Kniearthroskopie</h3>
-                            <p><strong>Wie lange brauche ich Krücken?</strong><br>
-                            Dies hängt vom Eingriff ab. Ihr Arzt wird Sie individuell beraten.</p>
-                            
-                            <p><strong>Wann kann ich wieder Sport machen?</strong><br>
-                            Erst nach Freigabe durch Ihren Arzt, meist nach mehreren Wochen.</p>
-                            
-                            <p><strong>Ist eine Reha nötig?</strong><br>
-                            Je nach Eingriff kann Physiotherapie oder Reha empfohlen werden.</p>
-                        `
-                    },
-                    hernia: {
-                        procedure: `
-                            <h3>Ablauf Leistenhernie-OP</h3>
-                            <ul>
-                                <li>Meist minimalinvasiv (laparoskopisch) oder offen</li>
-                                <li>Vollnarkose oder Lokalanästhesie</li>
-                                <li>Verstärkung der Bauchwand mit Netz</li>
-                                <li>Dauer ca. 30-90 Minuten</li>
-                                <li>Oft ambulant oder kurze Übernachtung</li>
-                            </ul>
-                        `,
-                        preparation: `
-                            <h3>Vorbereitung Leistenhernie-OP</h3>
-                            <ul>
-                                <li>Schweres Heben bereits vor OP vermeiden</li>
-                                <li>Bei Verstopfung: leichte Abführmittel nach Rücksprache</li>
-                                <li>Rasur im OP-Bereich erfolgt in der Klinik</li>
-                                <li>Lockere Unterwäsche mitbringen</li>
-                            </ul>
-                        `,
-                        aftercare: `
-                            <h3>Nach der Leistenhernie-OP</h3>
-                            <ul>
-                                <li>Kein schweres Heben (>5 kg) für mehrere Wochen</li>
-                                <li>Vorsichtig beim Aufstehen (seitlich)</li>
-                                <li>Verstopfung vermeiden (viel trinken, ballaststoffreich essen)</li>
-                                <li>Wunde trocken halten</li>
-                                <li>Leichte Bewegung ist erlaubt (Spazieren)</li>
-                                <li>Druck auf Bauch vermeiden</li>
-                            </ul>
-                        `,
-                        faq: `
-                            <h3>Häufige Fragen zur Leistenhernie-OP</h3>
-                            <p><strong>Wie lange darf ich nichts heben?</strong><br>
-                            Meist 4-6 Wochen keine schweren Lasten. Ihr Arzt gibt genaue Empfehlungen.</p>
-                            
-                            <p><strong>Kann die Hernie wiederkommen?</strong><br>
-                            Mit moderner Netztechnik ist das Risiko gering.</p>
-                            
-                            <p><strong>Wann bin ich wieder arbeitsfähig?</strong><br>
-                            Je nach Tätigkeit nach 1-3 Wochen. Büroarbeit früher als körperliche Arbeit.</p>
-                        `
-                    },
-                    gallbladder: {
-                        procedure: `
-                            <h3>Ablauf Gallenblasen-OP (laparoskopisch)</h3>
-                            <ul>
-                                <li>Minimalinvasiv durch kleine Bauchschnitte</li>
-                                <li>Vollnarkose</li>
-                                <li>Entfernung der gesamten Gallenblase</li>
-                                <li>Dauer ca. 60-90 Minuten</li>
-                                <li>Meist 1-3 Tage stationär</li>
-                            </ul>
-                        `,
-                        preparation: `
-                            <h3>Vorbereitung Gallenblasen-OP</h3>
-                            <ul>
-                                <li>Leichte, fettarme Kost in den Tagen vor der OP</li>
-                                <li>Nüchternheit strikt einhalten</li>
-                                <li>Blutverdünner nur nach Rücksprache</li>
-                                <li>Locker sitzende Kleidung mitbringen</li>
-                            </ul>
-                        `,
-                        aftercare: `
-                            <h3>Nach der Gallenblasen-OP</h3>
-                            <ul>
-                                <li>Langsamer Kostaufbau (zunächst leichte Kost)</li>
-                                <li>Fettreiche Speisen zunächst meiden</li>
-                                <li>Kleine, häufige Mahlzeiten</li>
-                                <li>Viel trinken</li>
-                                <li>Schonung für 2-3 Wochen</li>
-                                <li>Auf Durchfall, Schmerzen im rechten Oberbauch achten</li>
-                            </ul>
-                        `,
-                        faq: `
-                            <h3>Häufige Fragen zur Gallenblasen-OP</h3>
-                            <p><strong>Kann ich ohne Gallenblase normal leben?</strong><br>
-                            Ja, die Leber produziert weiterhin Galle. Die meisten Menschen haben keine Einschränkungen.</p>
-                            
-                            <p><strong>Muss ich lebenslang Diät halten?</strong><br>
-                            Nein, nach der Heilung können die meisten alles essen. Manche vertragen sehr fettiges schlechter.</p>
-                            
-                            <p><strong>Wann kann ich wieder arbeiten?</strong><br>
-                            Meist nach 1-2 Wochen, je nach Tätigkeit.</p>
-                        `
-                    }
-                };
-                
-                return content[opType]?.[tab] || content.general[tab];
-            },
-
-            renderWarnings() {
-                let hospitalCard = '';
-                
-                if (this.state.userProfile.hospitalPhone) {
-                    hospitalCard = `
-                        <div class="card">
-                            <h2>Ihre Klinik kontaktieren</h2>
-                            ${this.state.userProfile.hospitalName ? `<p class="mb-sm"><strong>${this.state.userProfile.hospitalName}</strong></p>` : ''}
-                            <a href="tel:${this.state.userProfile.hospitalPhone}" class="btn btn-primary">
-                                📞 ${this.state.userProfile.hospitalPhone} anrufen
-                            </a>
+                                    <button className="btn" onClick={startOnboarding}>
+                                        Weiter ➔
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                    `;
+                    );
                 }
-                
-                document.getElementById('hospitalContactCard').innerHTML = hospitalCard;
-            },
 
-            renderSettings() {
-                document.getElementById('settingsOpDate').value = this.state.userProfile.opDate;
-                document.getElementById('settingsOpType').value = this.state.userProfile.opType;
-                document.getElementById('settingsHospitalName').value = this.state.userProfile.hospitalName || '';
-                document.getElementById('settingsHospitalPhone').value = this.state.userProfile.hospitalPhone || '';
-                document.getElementById('settingsEmergencyContact').value = this.state.userProfile.emergencyContact || '';
-                
-                const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
-                document.getElementById('darkModeToggle').checked = isDarkMode;
-            },
+                if (onboardingStep === 2) {
+                    return (
+                        <div className="app-container">
+                            <div className="header">
+                                <h1>🏥 SurgeryPrep</h1>
+                                <p>Schritt 2 von 2</p>
+                            </div>
+                            <div className="content">
+                                <div className="card">
+                                    <h2>📞 Kontaktdaten (optional)</h2>
+                                    
+                                    <div className="input-group">
+                                        <label htmlFor="hospitalName">Krankenhaus / Klinik</label>
+                                        <input 
+                                            type="text" 
+                                            id="hospitalName"
+                                            placeholder="z.B. Universitätsklinikum"
+                                            value={userProfile.hospitalName}
+                                            onChange={(e) => setUserProfile({...userProfile, hospitalName: e.target.value})}
+                                        />
+                                    </div>
 
-            saveSettings() {
-                const newOpDate = document.getElementById('settingsOpDate').value;
-                const newOpType = document.getElementById('settingsOpType').value;
-                
-                if (!newOpDate || !newOpType) {
-                    alert('OP-Datum und OP-Typ sind Pflichtfelder.');
-                    return;
-                }
-                
-                const dateChanged = newOpDate !== this.state.userProfile.opDate;
-                
-                this.state.userProfile.opDate = newOpDate;
-                this.state.userProfile.opType = newOpType;
-                this.state.userProfile.hospitalName = document.getElementById('settingsHospitalName').value;
-                this.state.userProfile.hospitalPhone = document.getElementById('settingsHospitalPhone').value;
-                this.state.userProfile.emergencyContact = document.getElementById('settingsEmergencyContact').value;
-                
-                if (dateChanged) {
-                    this.recalculateTasks();
-                }
-                
-                this.saveState();
-                alert('Einstellungen gespeichert!');
-                this.showView('dashboard');
-            },
+                                    <div className="input-group">
+                                        <label htmlFor="hospitalPhone">Klinik-Telefon</label>
+                                        <input 
+                                            type="tel" 
+                                            id="hospitalPhone"
+                                            placeholder="z.B. 0123 456789"
+                                            value={userProfile.hospitalPhone}
+                                            onChange={(e) => setUserProfile({...userProfile, hospitalPhone: e.target.value})}
+                                        />
+                                    </div>
 
-            toggleDarkMode() {
-                const isDark = document.getElementById('darkModeToggle').checked;
-                
-                if (isDark) {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('theme', 'light');
-                }
-            },
+                                    <div className="input-group">
+                                        <label htmlFor="emergencyContact">Notfallkontakt</label>
+                                        <input 
+                                            type="text" 
+                                            id="emergencyContact"
+                                            placeholder="Name und Telefon"
+                                            value={userProfile.emergencyContact}
+                                            onChange={(e) => setUserProfile({...userProfile, emergencyContact: e.target.value})}
+                                        />
+                                    </div>
 
-            confirmResetData() {
-                if (confirm('Möchten Sie wirklich alle Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
-                    localStorage.removeItem('surgeryPrepState');
-                    location.reload();
-                }
-            },
-
-            checkOpDateValidity() {
-                const opDate = new Date(this.state.userProfile.opDate);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                
-                if (opDate < today.setDate(today.getDate() - 30)) {
-                    if (confirm('Ihr OP-Datum liegt mehr als 30 Tage in der Vergangenheit. Möchten Sie ein neues Datum eingeben?')) {
-                        this.showView('settings');
-                    }
-                }
-            },
-
-            getOpTypeName(opType) {
-                const names = {
-                    general: 'Allgemeine OP',
-                    knee: 'Kniearthroskopie',
-                    hernia: 'Leistenhernie-OP',
-                    gallbladder: 'Gallenblasen-OP'
-                };
-                return names[opType] || 'OP-Vorbereitung';
-            },
-
-            saveState() {
-                localStorage.setItem('surgeryPrepState', JSON.stringify({
-                    userProfile: this.state.userProfile,
-                    tasks: this.state.tasks
-                }));
-            },
-
-            loadState() {
-                const saved = localStorage.getItem('surgeryPrepState');
-                if (saved) {
-                    const data = JSON.parse(saved);
-                    this.state.userProfile = data.userProfile;
-                    this.state.tasks = data.tasks || [];
-                }
-                
-                const theme = localStorage.getItem('theme');
-                if (theme === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'dark');
+                                    <button className="btn" onClick={startOnboarding}>
+                                        App starten 🚀
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    );
                 }
             }
+
+            // Dashboard
+            if (currentView === 'dashboard') {
+                const upcomingTasks = tasks.filter(t => !t.completed).slice(0, 3);
+                
+                return (
+                    <div className="app-container">
+                        <div className="header">
+                            <h1>🏥 SurgeryPrep</h1>
+                            <p>Ihre OP-Vorbereitung</p>
+                        </div>
+                        <div className="content">
+                            <div className="countdown">
+                                <div style={{fontSize: '1.25rem', fontWeight: '600'}}>
+                                    ⏳ Countdown
+                                </div>
+                                <div className="countdown-number">
+                                    {daysUntilOp === null ? '?' : daysUntilOp < 0 ? '0' : daysUntilOp}
+                                </div>
+                                <div style={{fontSize: '1.125rem'}}>
+                                    {daysUntilOp === null 
+                                        ? 'Tage bis zur OP' 
+                                        : daysUntilOp === 0 
+                                        ? 'Heute ist Ihr OP-Tag!' 
+                                        : daysUntilOp === 1 
+                                        ? 'Tag bis zur OP' 
+                                        : daysUntilOp < 0
+                                        ? 'OP liegt in der Vergangenheit'
+                                        : 'Tage bis zur OP'}
+                                </div>
+                                {daysUntilOp < 0 && (
+                                    <div className="alert alert-warning" style={{marginTop: '1rem'}}>
+                                        Ihr OP-Datum liegt in der Vergangenheit. Bitte aktualisieren Sie das Datum in den Einstellungen.
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="card">
+                                <h2>📊 Fortschritt</h2>
+                                <div className="progress-bar">
+                                    <div className="progress-fill" style={{width: `${getProgressPercentage()}%`}}></div>
+                                </div>
+                                <div className="progress-text">
+                                    {tasks.filter(t => t.completed).length} von {tasks.length} Aufgaben erledigt ({getProgressPercentage()}%)
+                                </div>
+                            </div>
+
+                            {upcomingTasks.length > 0 && (
+                                <div className="card">
+                                    <h2>📝 Nächste Aufgaben</h2>
+                                    {upcomingTasks.map(task => (
+                                        <div key={task.id} style={{
+                                            background: 'rgba(30, 41, 59, 0.6)',
+                                            padding: '0.875rem',
+                                            borderRadius: '0.5rem',
+                                            marginBottom: '0.5rem',
+                                            border: task.isWarning ? '2px solid var(--warning)' : '1px solid rgba(99, 102, 241, 0.2)'
+                                        }}>
+                                            <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem'}}>
+                                                <span style={{fontSize: '1.25rem'}}>{task.emoji}</span>
+                                                <strong>{task.title}</strong>
+                                            </div>
+                                            <div style={{fontSize: '0.875rem', color: 'var(--text-muted)'}}>
+                                                {task.description}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className="card">
+                                <h2>🔗 Schnellzugriff</h2>
+                                <button className="btn" onClick={() => setCurrentView('timeline')}>
+                                    📅 Timeline & Checkliste
+                                </button>
+                                <button className="btn btn-secondary" onClick={() => setCurrentView('info')}>
+                                    ℹ️ OP-Informationen
+                                </button>
+                                <button className="btn" onClick={() => setCurrentView('warnings')} style={{background: 'linear-gradient(135deg, var(--danger) 0%, #dc2626 100%)'}}>
+                                    ⚠️ Warnzeichen
+                                </button>
+                            </div>
+                        </div>
+                        <BottomNav currentView={currentView} setCurrentView={setCurrentView} />
+                    </div>
+                );
+            }
+
+            // Timeline
+            if (currentView === 'timeline') {
+                const filteredTasks = getFilteredTasks();
+                
+                return (
+                    <div className="app-container">
+                        <div className="header">
+                            <h1>📅 Timeline & Checkliste</h1>
+                            <p>Ihre personalisierte Vorbereitung</p>
+                        </div>
+                        <div className="content">
+                            <div className="card">
+                                <h2>📊 Ihr Fortschritt</h2>
+                                <div className="progress-bar">
+                                    <div className="progress-fill" style={{width: `${getProgressPercentage()}%`}}></div>
+                                </div>
+                                <div className="progress-text">
+                                    {tasks.filter(t => t.completed).length} von {tasks.length} Aufgaben erledigt
+                                </div>
+                            </div>
+
+                            <div className="filter-buttons">
+                                <button 
+                                    className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
+                                    onClick={() => setFilter('all')}
+                                >
+                                    Alle
+                                </button>
+                                <button 
+                                    className={`filter-btn ${filter === 'open' ? 'active' : ''}`}
+                                    onClick={() => setFilter('open')}
+                                >
+                                    Offen
+                                </button>
+                                <button 
+                                    className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
+                                    onClick={() => setFilter('completed')}
+                                >
+                                    Erledigt
+                                </button>
+                            </div>
+
+                            <div className="timeline-container">
+                                <div className="timeline-line"></div>
+                                {filteredTasks.map(task => (
+                                    <div key={task.id} className={`timeline-item ${task.completed ? 'completed' : ''}`}>
+                                        <div className="timeline-dot">
+                                            {task.completed ? '✓' : task.emoji}
+                                        </div>
+                                        <div className="timeline-phase">{task.phase}</div>
+                                        {task.isWarning && (
+                                            <div className="eating-drinking-warning">
+                                                <strong>⚠️ WICHTIG - Nüchternheit beachten!</strong>
+                                                <div className="time-restriction">
+                                                    <span>🚫🍽️</span>
+                                                    <div>
+                                                        <strong>8 Stunden vor der OP:</strong> Nichts mehr essen
+                                                    </div>
+                                                </div>
+                                                <div className="time-restriction">
+                                                    <span>🚫💧</span>
+                                                    <div>
+                                                        <strong>2 Stunden vor der OP:</strong> Nichts mehr trinken (auch kein Wasser!)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
+                                        <div className="timeline-title">{task.title}</div>
+                                        <div className="timeline-description">{task.description}</div>
+                                        <div className="task-actions">
+                                            <label className="task-checkbox">
+                                                <input 
+                                                    type="checkbox" 
+                                                    checked={task.completed}
+                                                    onChange={() => toggleTaskComplete(task.id)}
+                                                />
+                                                {task.completed ? 'Erledigt ✓' : 'Als erledigt markieren'}
+                                            </label>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        <BottomNav currentView={currentView} setCurrentView={setCurrentView} />
+                    </div>
+                );
+            }
+
+            // OP-Infos
+            if (currentView === 'info') {
+                return (
+                    <div className="app-container">
+                        <div className="header">
+                            <h1>ℹ️ OP-Informationen</h1>
+                            <p>{OP_TYPES[userProfile.opType] || 'Allgemeine Informationen'}</p>
+                        </div>
+                        <div className="content">
+                            <div className="tabs">
+                                <button className={`tab ${activeTab === 'ablauf' ? 'active' : ''}`} onClick={() => setActiveTab('ablauf')}>
+                                    Ablauf
+                                </button>
+                                <button className={`tab ${activeTab === 'vorbereitung' ? 'active' : ''}`} onClick={() => setActiveTab('vorbereitung')}>
+                                    Vorbereitung
+                                </button>
+                                <button className={`tab ${activeTab === 'nachher' ? 'active' : ''}`} onClick={() => setActiveTab('nachher')}>
+                                    Nach der OP
+                                </button>
+                                <button className={`tab ${activeTab === 'faq' ? 'active' : ''}`} onClick={() => setActiveTab('faq')}>
+                                    FAQ
+                                </button>
+                            </div>
+
+                            <div className="card">
+                                {activeTab === 'ablauf' && (
+                                    <div className="info-section">
+                                        <h3>🏥 Ablauf am OP-Tag</h3>
+                                        <ul>
+                                            <li>Kommen Sie nüchtern und pünktlich zur vereinbarten Uhrzeit</li>
+                                            <li>Bringen Sie alle wichtigen Unterlagen mit</li>
+                                            <li>Sie werden vom Pflegepersonal in Empfang genommen</li>
+                                            <li>Aufklärungsgespräch mit dem Anästhesisten</li>
+                                            <li>Vorbereitung im OP-Vorbereitungsraum</li>
+                                            <li>Die Operation erfolgt nach ärztlichem Plan</li>
+                                            <li>Überwachung im Aufwachraum</li>
+                                        </ul>
+                                        <div className="alert alert-info" style={{marginTop: '1rem'}}>
+                                            Der genaue Ablauf kann je nach Klinik und OP-Art variieren. Folgen Sie den spezifischen Anweisungen Ihres Behandlungsteams.
+                                        </div>
+                                    </div>
+                                )}
+
+                                {activeTab === 'vorbereitung' && (
+                                    <div className="info-section">
+                                        <h3>✅ Wichtige Vorbereitungen</h3>
+                                        <ul>
+                                            <li>Klären Sie offene Fragen mit Ihrem Arzt</li>
+                                            <li>Informieren Sie über alle Medikamente und Allergien</li>
+                                            <li>Organisieren Sie Transport (kein Autofahren nach Narkose!)</li>
+                                            <li>Bereiten Sie Ihr Zuhause vor (Einkäufe, Haushalt)</li>
+                                            <li>Entfernen Sie Nagellack, Schmuck und Piercings</li>
+                                            <li>Duschen Sie am Vorabend/Morgen</li>
+                                            <li>Nehmen Sie keine Wertsachen mit</li>
+                                        </ul>
+                                        <div className="eating-drinking-warning">
+                                            <strong>⚠️ Nüchternheit beachten!</strong>
+                                            <div className="time-restriction">
+                                                <span>🚫🍽️</span>
+                                                <div><strong>8 Stunden vorher:</strong> Nichts essen</div>
+                                            </div>
+                                            <div className="time-restriction">
+                                                <span>🚫💧</span>
+                                                <div><strong>2 Stunden vorher:</strong> Nichts trinken</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {activeTab === 'nachher' && (
+                                    <div className="info-section">
+                                        <h3>🏠 Nach der Operation</h3>
+                                        <ul>
+                                            <li>Ruhen Sie sich aus und schonen Sie sich</li>
+                                            <li>Nehmen Sie Schmerzmittel nach Anweisung</li>
+                                            <li>Beobachten Sie die Wunde auf Warnzeichen</li>
+                                            <li>Trinken Sie ausreichend Flüssigkeit</li>
+                                            <li>Essen Sie leichte, bekömmliche Kost</li>
+                                            <li>Bewegen Sie sich leicht (nach Anweisung)</li>
+                                            <li>Nehmen Sie Kontrolltermine wahr</li>
+                                            <li>Folgen Sie den Anweisungen zur Wundpflege</li>
+                                        </ul>
+                                        <div className="alert alert-warning" style={{marginTop: '1rem'}}>
+                                            Beachten Sie unbedingt die Warnzeichen und kontaktieren Sie bei Problemen sofort Ihr Behandlungsteam!
+                                        </div>
+                                    </div>
+                                )}
+
+                                {activeTab === 'faq' && (
+                                    <div className="info-section">
+                                        <h3>❓ Häufige Fragen</h3>
+                                        <div style={{marginBottom: '1.5rem'}}>
+                                            <strong style={{display: 'block', marginBottom: '0.5rem'}}>Darf ich vorher meine Medikamente nehmen?</strong>
+                                            <p style={{color: 'var(--text-muted)', lineHeight: '1.6'}}>
+                                                Besprechen Sie dies individuell mit Ihrem Arzt. Manche Medikamente müssen pausiert werden, andere sollen weiter genommen werden.
+                                            </p>
+                                        </div>
+                                        <div style={{marginBottom: '1.5rem'}}>
+                                            <strong style={{display: 'block', marginBottom: '0.5rem'}}>Wie lange dauert die Operation?</strong>
+                                            <p style={{color: 'var(--text-muted)', lineHeight: '1.6'}}>
+                                                Die Dauer variiert je nach Eingriff. Ihr Behandlungsteam wird Sie darüber informieren.
+                                            </p>
+                                        </div>
+                                        <div style={{marginBottom: '1.5rem'}}>
+                                            <strong style={{display: 'block', marginBottom: '0.5rem'}}>Wann kann ich wieder arbeiten/Auto fahren?</strong>
+                                            <p style={{color: 'var(--text-muted)', lineHeight: '1.6'}}>
+                                                Dies hängt von der Art des Eingriffs ab. Fragen Sie Ihren Arzt nach den spezifischen Empfehlungen.
+                                            </p>
+                                        </div>
+                                        <div style={{marginBottom: '1.5rem'}}>
+                                            <strong style={{display: 'block', marginBottom: '0.5rem'}}>Was passiert bei der Narkose?</strong>
+                                            <p style={{color: 'var(--text-muted)', lineHeight: '1.6'}}>
+                                                Der Anästhesist wird Sie vor der OP ausführlich aufklären und alle Ihre Fragen zur Narkose beantworten.
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                        <BottomNav currentView={currentView} setCurrentView={setCurrentView} />
+                    </div>
+                );
+            }
+
+            // Warnzeichen
+            if (currentView === 'warnings') {
+                return (
+                    <div className="app-container">
+                        <div className="header">
+                            <h1>⚠️ Warnzeichen</h1>
+                            <p>Wann Sie Hilfe holen sollten</p>
+                        </div>
+                        <div className="content">
+                            <div className="card">
+                                <div className="alert alert-warning">
+                                    Bei folgenden Symptomen sollten Sie umgehend medizinische Hilfe suchen:
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>🩸 Starke oder zunehmende Blutung</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Blutung, die durch Druckverband nicht zu stoppen ist
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>🌡️ Hohes Fieber</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Körpertemperatur über 38,5°C
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>💨 Atemnot oder Atembeschwerden</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Schwierigkeiten beim Atmen, Luftnot
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>💔 Brustschmerzen</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Schmerzen oder Engegefühl in der Brust
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>🔴 Starke Schwellung, Rötung oder Überwärmung</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Anzeichen einer Infektion oder Entzündung
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>😵 Verwirrtheit oder Bewusstseinsstörungen</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Ungewöhnliche Müdigkeit, Desorientierung
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>⚡ Zunehmende oder unerträgliche Schmerzen</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Schmerzen, die durch Schmerzmittel nicht gelindert werden
+                                    </p>
+                                </div>
+
+                                <div className="warning-item">
+                                    <strong>🤢 Anhaltendes Erbrechen</strong>
+                                    <p style={{color: 'var(--text-muted)', marginTop: '0.25rem'}}>
+                                        Wenn Sie nichts bei sich behalten können
+                                    </p>
+                                </div>
+
+                                <a href="tel:112" className="emergency-button">
+                                    🚨 Notruf 112
+                                </a>
+
+                                {userProfile.hospitalPhone && (
+                                    <a href={`tel:${userProfile.hospitalPhone}`} className="btn btn-secondary">
+                                        📞 Klinik anrufen
+                                    </a>
+                                )}
+
+                                <div className="alert alert-info" style={{marginTop: '1rem'}}>
+                                    ℹ️ Bei Unsicherheiten lieber einmal zu viel als zu wenig nachfragen. Ihr Behandlungsteam ist für Sie da!
+                                </div>
+                            </div>
+                        </div>
+                        <BottomNav currentView={currentView} setCurrentView={setCurrentView} />
+                    </div>
+                );
+            }
+
+            // Dokumente
+            if (currentView === 'documents') {
+                return (
+                    <div className="app-container">
+                        <div className="header">
+                            <h1>📄 Dokumente & Packliste</h1>
+                            <p>Was Sie mitbringen sollten</p>
+                        </div>
+                        <div className="content">
+                            <div className="card">
+                                <h2>🎒 Packliste für die Klinik</h2>
+                                <p style={{color: 'var(--text-muted)', marginBottom: '1rem'}}>
+                                    Haken Sie ab, was Sie bereits eingepackt haben:
+                                </p>
+                                
+                                {packingList.map(item => (
+                                    <div key={item.id} className="checklist-item">
+                                        <input 
+                                            type="checkbox" 
+                                            checked={item.checked}
+                                            onChange={() => togglePackingItem(item.id)}
+                                        />
+                                        <label style={{flex: 1, cursor: 'pointer'}} onClick={() => togglePackingItem(item.id)}>
+                                            {item.text}
+                                        </label>
+                                    </div>
+                                ))}
+
+                                <button className="btn" onClick={() => window.print()} style={{marginTop: '1rem'}}>
+                                    🖨️ Checkliste drucken
+                                </button>
+                            </div>
+
+                            <div className="card">
+                                <h2>📋 Wichtige Dokumente</h2>
+                                <div className="alert alert-info">
+                                    Stellen Sie sicher, dass Sie folgende Unterlagen vollständig haben:
+                                </div>
+                                <ul style={{listStyle: 'none', padding: 0}}>
+                                    <li style={{padding: '0.5rem 0', paddingLeft: '1.5rem', position: 'relative'}}>
+                                        <span style={{position: 'absolute', left: 0}}>✓</span> Personalausweis oder Reisepass
+                                    </li>
+                                    <li style={{padding: '0.5rem 0', paddingLeft: '1.5rem', position: 'relative'}}>
+                                        <span style={{position: 'absolute', left: 0}}>✓</span> Krankenversicherungskarte
+                                    </li>
+                                    <li style={{padding: '0.5rem 0', paddingLeft: '1.5rem', position: 'relative'}}>
+                                        <span style={{position: 'absolute', left: 0}}>✓</span> Einweisungsschein
+                                    </li>
+                                    <li style={{padding: '0.5rem 0', paddingLeft: '1.5rem', position: 'relative'}}>
+                                        <span style={{position: 'absolute', left: 0}}>✓</span> Vorbefunde und Arztbriefe
+                                    </li>
+                                    <li style={{padding: '0.5rem 0', paddingLeft: '1.5rem', position: 'relative'}}>
+                                        <span style={{position: 'absolute', left: 0}}>✓</span> Medikamentenliste
+                                    </li>
+                                    <li style={{padding: '0.5rem 0', paddingLeft: '1.5rem', position: 'relative'}}>
+                                        <span style={{position: 'absolute', left: 0}}>✓</span> Allergiepass (falls vorhanden)
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <BottomNav currentView={currentView} setCurrentView={setCurrentView} />
+                    </div>
+                );
+            }
+
+            // Einstellungen
+            if (currentView === 'settings') {
+                return (
+                    <div className="app-container">
+                        <div className="header">
+                            <h1>⚙️ Einstellungen</h1>
+                            <p>Ihre App-Konfiguration</p>
+                        </div>
+                        <div className="content">
+                            <div className="card">
+                                <h2>📅 OP-Daten ändern</h2>
+                                
+                                <div className="input-group">
+                                    <label htmlFor="editOpDate">OP-Datum</label>
+                                    <input 
+                                        type="date" 
+                                        id="editOpDate"
+                                        value={userProfile.opDate}
+                                        onChange={(e) => setUserProfile({...userProfile, opDate: e.target.value})}
+                                    />
+                                </div>
+
+                                <div className="input-group">
+                                    <label htmlFor="editOpType">OP-Typ</label>
+                                    <select 
+                                        id="editOpType"
+                                        value={userProfile.opType}
+                                        onChange={(e) => {
+                                            setUserProfile({...userProfile, opType: e.target.value});
+                                            setTasks(getDefaultTasks(e.target.value));
+                                        }}
+                                    >
+                                        {Object.entries(OP_TYPES).map(([key, label]) => (
+                                            <option key={key} value={key}>{label}</option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <div className="input-group">
+                                    <label htmlFor="editHospitalPhone">Klinik-Telefon</label>
+                                    <input 
+                                        type="tel" 
+                                        id="editHospitalPhone"
+                                        value={userProfile.hospitalPhone}
+                                        onChange={(e) => setUserProfile({...userProfile, hospitalPhone: e.target.value})}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="card">
+                                <h2>🔒 Datenschutz & Daten</h2>
+                                <div className="alert alert-info">
+                                    ℹ️ Ihre Daten werden ausschließlich lokal auf diesem Gerät gespeichert und niemals an Server übertragen.
+                                </div>
+                                
+                                <button className="btn btn-danger" onClick={resetAllData}>
+                                    🗑️ Alle Daten löschen
+                                </button>
+                            </div>
+
+                            <div className="card">
+                                <h2>ℹ️ Über die App</h2>
+                                <p style={{color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '0.75rem'}}>
+                                    <strong>SurgeryPrep</strong> - Ihre digitale OP-Vorbereitung
+                                </p>
+                                <p style={{color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '0.75rem'}}>
+                                    Version 1.0 (Prototyp)
+                                </p>
+                                <div className="alert alert-warning">
+                                    ⚠️ Diese App ersetzt keine medizinische Beratung. Folgen Sie immer den Anweisungen Ihres Behandlungsteams.
+                                </div>
+                            </div>
+                        </div>
+                        <BottomNav currentView={currentView} setCurrentView={setCurrentView} />
+                    </div>
+                );
+            }
+
+            return null;
         };
 
-        document.addEventListener('DOMContentLoaded', () => {
-            app.init();
-        });
+        const BottomNav = ({ currentView, setCurrentView }) => {
+            return (
+                <div className="bottom-nav">
+                    <button 
+                        className={`nav-item ${currentView === 'dashboard' ? 'active' : ''}`}
+                        onClick={() => setCurrentView('dashboard')}
+                    >
+                        <span>🏠</span>
+                        <div>Start</div>
+                    </button>
+                    <button 
+                        className={`nav-item ${currentView === 'timeline' ? 'active' : ''}`}
+                        onClick={() => setCurrentView('timeline')}
+                    >
+                        <span>📅</span>
+                        <div>Timeline</div>
+                    </button>
+                    <button 
+                        className={`nav-item ${currentView === 'info' ? 'active' : ''}`}
+                        onClick={() => setCurrentView('info')}
+                    >
+                        <span>ℹ️</span>
+                        <div>Infos</div>
+                    </button>
+                    <button 
+                        className={`nav-item ${currentView === 'warnings' ? 'active' : ''}`}
+                        onClick={() => setCurrentView('warnings')}
+                    >
+                        <span>⚠️</span>
+                        <div>Warnung</div>
+                    </button>
+                    <button 
+                        className={`nav-item ${currentView === 'documents' ? 'active' : ''}`}
+                        onClick={() => setCurrentView('documents')}
+                    >
+                        <span>📄</span>
+                        <div>Docs</div>
+                    </button>
+                    <button 
+                        className={`nav-item ${currentView === 'settings' ? 'active' : ''}`}
+                        onClick={() => setCurrentView('settings')}
+                    >
+                        <span>⚙️</span>
+                        <div>Mehr</div>
+                    </button>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<SurgeryPrepApp />, document.getElementById('root'));
     </script>
 </body>
 </html>
